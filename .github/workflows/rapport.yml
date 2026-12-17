@@ -1,4 +1,4 @@
-# Rebuild the report each day and after each share. Needs mockup/anonyme.js and tools/rapport.mjs copied from the app.
+# Rebuild the report each day and after each share. Needs mockup/anonyme.js, mockup/base.js and tools/rapport.mjs copied from the app.
 name: rapport
 on:
   schedule:
