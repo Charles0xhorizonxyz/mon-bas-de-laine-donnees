@@ -3,7 +3,9 @@
 Ce que valent nos cotisations au Régime de rentes du Québec, partagées anonymement par les personnes qui utilisent
 Mon bas de laine. Une initiative de [0xhorizon](https://0xhorizon.xyz).
 
-- `partages.csv` : une ligne par partage. Rien d’autre que ces colonnes :
+- `partages.csv` : une ligne par personne. Rien d’autre que ces colonnes :
+  - `id` : un code opaque, le même pour une même personne : il permet de mettre sa ligne à jour ou de la retirer, sans dire à qui elle est. Il est fabriqué sur l’appareil de la personne à partir de son numéro de client, puis brouillé par le relais avec une clé secrète ;
+  - `empreinte` : un code opaque, le même pour un même relevé de participation : deux lignes du même relevé ont la même ;
   - `annee` : l’année du partage ;
   - `regime` : le régime (`rrq`, régime de base) ;
   - `decennie` : la décennie où les cotisations ont commencé ;
