@@ -11,7 +11,7 @@ const SOURCES = { pdf: 'Lus dans un PDF', corrige: 'Lus, puis corrigés', main: 
 
 const fr = (n) => (n === null ? '' : `${Math.round(n).toLocaleString('fr-CA')} $`);
 export function page(r, date) {
-  const t = r.tous, rente = (n, m) => (n >= SEUIL ? fr(m) : 'trop peu'), tableau = (titre, l, nom) => (l.length ? `<h2>${titre}</h2><table><thead><tr><th></th><th>Personnes</th><th>Cotisé</th><th>Valeur</th><th>Rente reçue, par mois</th></tr></thead><tbody>${l.map((g) => `<tr><td>${nom(g)}</td><td>${g.n}</td><td>${fr(g.medCotise)}</td><td>${fr(g.medValeur)}</td><td>${rente(g.nRente, g.medRente)}</td></tr>`).join('')}</tbody></table>` : '');
+  const t = r.tous, tableau = (titre, l, nom) => (l.length ? `<h2>${titre}</h2><table><thead><tr><th></th><th>Personnes</th><th>Cotisé</th><th>Valeur</th></tr></thead><tbody>${l.map((g) => `<tr><td>${nom(g)}</td><td>${g.n}</td><td>${fr(g.medCotise)}</td><td>${fr(g.medValeur)}</td></tr>`).join('')}</tbody></table>` : '');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mon bas de laine : ce que valent nos cotisations</title>
 <style>body{margin:0 auto;max-width:760px;padding:1.2rem;background:#FBF3E7;color:#33231E;font:18px/1.55 "Segoe UI",system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.2}.gros{font:700 2.4rem Georgia,serif;color:#B3202E;margin:.2rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.35rem .4rem;border-bottom:1px solid #E7D8C3;text-align:right}th:first-child,td:first-child{text-align:left}.doux{color:#6B574E}a{color:#B3202E}</style></head><body>
 <h1>Ce que valent nos cotisations</h1>
